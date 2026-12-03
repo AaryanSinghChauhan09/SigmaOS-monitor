@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (c) 2026 SigmaOS Contributors
 
 //! SigmaMonitor - System Monitor Daemon
 //!
-//! SigmaMonitor provides system monitoring for SigmaOS, inspired by htop/glances from Linux.
+//! SigmaMonitor provides system monitoring for SigmaOS, SigmaOS-native component
 
 extern crate alloc;
 
