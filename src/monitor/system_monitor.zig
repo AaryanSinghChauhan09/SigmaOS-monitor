@@ -1,6 +1,6 @@
 // src/monitor/system_monitor.zig
 // Real-time system monitoring for SigmaOS
-// Superior to Omarchy's htop/btop
+// Low-overhead system monitor
 //
 // Features:
 // - Real-time CPU/RAM/GPU graphs
