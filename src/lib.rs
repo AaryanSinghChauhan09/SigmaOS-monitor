@@ -25,6 +25,10 @@ pub enum RegistryError {
     NotFound(String),
     /// Registration key must not be empty
     EmptyKey,
+    /// Underlying I/O failure (message form to keep the error Eq).
+    Io(String),
+    /// Malformed store line (1-based).
+    CorruptLine(usize),
 }
 
 impl fmt::Display for RegistryError {
@@ -33,6 +37,8 @@ impl fmt::Display for RegistryError {
             Self::Duplicate(x) => write!(f, "an entry with this key is already registered: {x}"),
             Self::NotFound(x) => write!(f, "no entry exists for the requested key: {x}"),
             Self::EmptyKey => write!(f, "registration key must not be empty"),
+            Self::Io(e) => write!(f, "io error: {e}"),
+            Self::CorruptLine(n) => write!(f, "corrupt store line {n}"),
         }
     }
 }
@@ -88,6 +94,44 @@ impl Registry {
     /// Whether the registry is empty.
     pub fn is_empty(&self) -> bool {
         self.items.is_empty()
+    }
+    /// Iterate all entries in key-sorted order.
+    pub fn entries(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.items.iter().map(|(k, v)| (k.as_str(), v.as_str()))
+    }
+
+    /// Persist entries to `path` as tab-separated text.
+    pub fn save_to(&self, path: &std::path::Path) -> std::io::Result<()> {
+        let mut out = String::new();
+        for (k, v) in &self.items {
+            out.push_str(&format!(
+                "{}\t{}\n",
+                k.replace('\t', " "),
+                v.replace('\t', " ")
+            ));
+        }
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        std::fs::write(path, out)
+    }
+
+    /// Load entries written by `save_to`; missing file yields empty registry.
+    pub fn load_from(path: &std::path::Path) -> Result<Self, RegistryError> {
+        let mut r = Self::new();
+        let text = match std::fs::read_to_string(path) {
+            Ok(t) => t,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(r),
+            Err(e) => return Err(RegistryError::Io(e.to_string())),
+        };
+        for (n, line) in text.lines().enumerate() {
+            let (k, v) = line
+                .split_once('\t')
+                .ok_or(RegistryError::CorruptLine(n + 1))?;
+            r.register(k, v)
+                .map_err(|_| RegistryError::CorruptLine(n + 1))?;
+        }
+        Ok(r)
     }
 }
 
