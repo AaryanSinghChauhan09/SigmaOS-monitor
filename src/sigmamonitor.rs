@@ -10,7 +10,6 @@ extern crate alloc;
 use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use core::fmt;
 
 /// CPU core statistics
 #[derive(Debug, Clone)]
@@ -136,6 +135,12 @@ pub struct SystemStats {
     pub load_avg: (f32, f32, f32),
     /// Uptime in seconds
     pub uptime_seconds: u64,
+}
+
+impl Default for SystemStats {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl SystemStats {

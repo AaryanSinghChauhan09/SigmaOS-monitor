@@ -117,7 +117,7 @@ impl Monitor {
     }
 
     pub fn set_refresh_rate(&mut self, rate: u32) -> Result<(), &'static str> {
-        if rate < 24 || rate > 360 {
+        if !(24..=360).contains(&rate) {
             return Err("Refresh rate must be between 24Hz and 360Hz");
         }
         self.config.refresh_rate = rate;
@@ -150,11 +150,11 @@ pub fn is_monitor_running() -> bool {
     false
 }
 
-pub fn launch_monitor() -> Result<(), ()> {
+pub fn launch_monitor() -> Result<(), &'static str> {
     Ok(())
 }
 
-pub fn stop_monitor() -> Result<(), ()> {
+pub fn stop_monitor() -> Result<(), &'static str> {
     Ok(())
 }
 

@@ -5,9 +5,9 @@
 
 extern crate alloc;
 use alloc::collections::BTreeMap;
-use alloc::string::{String, ToString};
+use alloc::string::String;
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use core::sync::atomic::{AtomicBool, Ordering};
 use sigmaos_component_core::{ComponentLifecycle, ComponentResult};
 
 /// CPU statistics
@@ -237,7 +237,7 @@ impl SystemMonitor {
     /// Get top processes by memory
     pub fn get_top_memory_processes(&self, limit: usize) -> Vec<&ProcessStats> {
         let mut sorted = self.processes.iter().collect::<Vec<_>>();
-        sorted.sort_by(|a, b| b.memory_usage.cmp(&a.memory_usage));
+        sorted.sort_by_key(|a| core::cmp::Reverse(a.memory_usage));
         sorted.into_iter().take(limit).collect()
     }
 
