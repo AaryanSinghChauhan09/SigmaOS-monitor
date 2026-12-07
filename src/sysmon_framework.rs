@@ -3,7 +3,6 @@
 // SigmaOS-native component
 // Provides system monitoring capabilities
 
-
 extern crate alloc;
 use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
