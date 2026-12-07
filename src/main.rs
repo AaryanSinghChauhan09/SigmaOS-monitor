@@ -106,7 +106,7 @@ fn main() -> ExitCode {
             };
             match reg.get(k) {
                 Some(v) => println!("{v}"),
-                None => return fail(format!("no entry {k:?}")),
+                None => return fail("no entry {k:?}"),
             }
         }
         "list" => {
