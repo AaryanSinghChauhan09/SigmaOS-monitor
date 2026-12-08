@@ -146,17 +146,6 @@ impl Monitor {
     }
 }
 
-pub fn is_monitor_running() -> bool {
-    false
-}
-
-pub fn launch_monitor() -> Result<(), &'static str> {
-    Ok(())
-}
-
-pub fn stop_monitor() -> Result<(), &'static str> {
-    Ok(())
-}
 
 #[cfg(test)]
 mod tests {
