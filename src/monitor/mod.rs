@@ -146,7 +146,6 @@ impl Monitor {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
