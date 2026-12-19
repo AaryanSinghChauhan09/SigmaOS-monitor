@@ -1,6 +1,6 @@
 ---
 name: sigmaos-monitor-maintenance
-description: Maintain SigmaOS-monitor (system): SigmaOS display monitor configuration and management
+description: "Maintain SigmaOS-monitor (system): SigmaOS display monitor configuration and management"
 ---
 
 # SigmaOS-monitor Maintenance & Parity Skill
