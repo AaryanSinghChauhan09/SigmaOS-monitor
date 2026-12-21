@@ -7,7 +7,7 @@ description = "SigmaOS display monitor configuration and management"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-monitor"]
 depends_on = []
 
 [maturity]
