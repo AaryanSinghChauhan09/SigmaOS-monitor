@@ -3,7 +3,7 @@ name = "sigmaos_monitor"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS monitor component SigmaOS-native component"
+description = "SigmaOS display monitor configuration and management"
 
 [lib]
 name = "sigmaos_monitor"
