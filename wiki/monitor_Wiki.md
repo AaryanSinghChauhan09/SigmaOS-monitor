@@ -4,7 +4,7 @@ SigmaOS display monitor configuration and management
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-monitor`
 - **Maturity:** Implemented
 - **Language:** rust
 
