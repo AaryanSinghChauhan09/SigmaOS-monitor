@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-monitor
-- **Description:** SigmaOS display monitor configuration and management
+- **Description:** Display monitor configuration and management
 - **Implementation:** Rust — 6 source file(s), ~1371 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** chore: declare GPL-3.0-or-later license in manifest (2026-12-23)
-- **Working tree:** clean
+- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Working tree:** 5 uncommitted change(s)
 
 ## Connection status
 
