@@ -135,6 +135,20 @@ impl Registry {
     }
 }
 
+/// Backwards-compatible component handle (kept for existing callers/tests).
+#[derive(Debug, Default)]
+pub struct Component;
+
+impl Component {
+    /// Create the component handle.
+    pub fn new() -> Self {
+        Self
+    }
+}
+
+/// Module extracted from the SigmaOS-system monolith.
+pub mod sysmon_framework;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -179,17 +193,3 @@ mod tests {
         );
     }
 }
-
-/// Backwards-compatible component handle (kept for existing callers/tests).
-#[derive(Debug, Default)]
-pub struct Component;
-
-impl Component {
-    /// Create the component handle.
-    pub fn new() -> Self {
-        Self
-    }
-}
-
-/// Module extracted from the SigmaOS-system monolith.
-pub mod sysmon_framework;
