@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: SigmaOS display monitor configuration and management
- SigmaOS display monitor configuration and management
+ SigmaOS component: SigmaOS display monitor configuration and management
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
