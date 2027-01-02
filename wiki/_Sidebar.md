@@ -1,6 +1,7 @@
 ## SigmaOS-monitor
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-monitor — Development Plan
 - [monitor_Wiki](monitor_Wiki.md) — SigmaOS-monitor Component Wiki
 
 ## Fleet
