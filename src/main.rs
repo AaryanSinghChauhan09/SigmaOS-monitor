@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-monitor — registry CLI with persistent key/value store.
 //!
 //! Commands:
